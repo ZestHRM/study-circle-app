@@ -85,3 +85,4 @@ test("join uses current account credential and existing idempotent acceptance en
   assert.equal(response.options.token, "synthetic-account");
   assert.equal(response.options.method, "POST");
 });
+test('native discovery rejects unsupported capability versions even when new feature bits are true',async()=>{const s=load('src/services/circles-service.ts',{'./api-client':{request:async()=>({version:2,capabilities:{catalogue:true,paidPractice:true,challenges:true}})}});assert.equal(await s.CirclesService.capabilities('account'),null);});

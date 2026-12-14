@@ -33,10 +33,11 @@ export function circleId(value: unknown): string | undefined {
 export const CirclesService = {
   async capabilities(token: string, id?: string) {
     try {
-      return await request(
+      const result = await request<any>(
         id ? `/capabilities/circles/${id}` : "/capabilities",
         { token },
       );
+      return result?.version === 1 ? result : null;
     } catch (error: any) {
       if (error.status === 404) return null;
       throw error;

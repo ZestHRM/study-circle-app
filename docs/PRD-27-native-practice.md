@@ -7,3 +7,5 @@ Locked users can choose the existing subscriptions screen; no new SDK or price. 
 Validation: native typecheck and fourteen offline tests passed; web typecheck and 49 tests passed. New native bindings prove web attempt resume/current credentials and ID/option-only submissions, complementing API period/privacy/idempotency tests. Real Android/iOS paid/expired/offline flows, signed binaries and actual checkout cancellation remain unverified; exports recorded in final handoff. No personal quiz/billing changes, schema/provider/application data operations. Recovery: disable paidPractice and retain personal readers and attempts.
 
 Final PRD 29 verification: all fourteen native tests and full typecheck passed; offline Expo Android and iOS JavaScript/Hermes exports succeeded. This does not establish native binary or real-device readiness. Private original transfers and new practice data remain protected by disabled rollout and source/period checks. No new dependency or lockfile change in PRD 21–29.
+
+Final compatibility guard: unknown capability versions fail closed before native catalogue or practice features are enabled. All fifteen native tests passed after this guard.

@@ -1,3 +1,4 @@
+import {NativePracticeEntry} from "./practice";
 import { useState } from "react";
 import { Modal, ScrollView, View } from "react-native";
 import { useQuery } from "@tanstack/react-query";
@@ -278,6 +279,7 @@ export function NativeFrequency({
                   {topic.percentage}%)
                 </Text>
                 {topic.evidence.map(evidence)}
+              {selection.source!=="personal"&&topic.evidence[0]&&<NativePracticeEntry input={{source:selection.source,id:topic.evidence[0].paperId,circleId:selection.circleId,topic:topic.name}}/>}
               </View>
             ))}
             <Text>Exact repeated questions</Text>

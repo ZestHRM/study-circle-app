@@ -10,7 +10,8 @@ export function examPreparationEnabled(value: unknown, circle = false) {
   );
 }
 export type PaperSelection = {
-  source: "personal" | "circle";
+  source: "personal" | "circle" | "catalogue";
+  institution?:string;course?:string;semester?:string;
   subjectId: string;
   circleId?: number;
   exam: string;
@@ -22,6 +23,7 @@ export type PaperSelection = {
 export function paperFrequencyParams(selection: PaperSelection) {
   const query = new URLSearchParams();
   for (const key of [
+    "institution", "course", "semester",
     "source",
     "subjectId",
     "exam",

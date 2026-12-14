@@ -1,5 +1,6 @@
+import {NativeLibrary} from "@/components/circles/library";
 import { useCallback, useState } from "react";
-import { AppState, ScrollView } from "react-native";
+import { AppState, ScrollView, View } from "react-native";
 import { useFocusEffect, useRouter } from "expo-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "@/lib/auth";
@@ -28,6 +29,7 @@ function Discovery({
   token: string;
   userId: string | number;
 }) {
+  const [source,setSource]=useState("personal");
   const router = useRouter(),
     client = useQueryClient(),
     [active, setActive] = useState(false),
@@ -60,7 +62,7 @@ function Discovery({
     staleTime: 0,
   });
   const enabled =
-    active && !caps.isFetching && examPreparationEnabled(caps.data);
+    active && !caps.isFetching && (examPreparationEnabled(caps.data)||(caps.data as any)?.capabilities?.catalogue===true);
   const papers = useQuery({
     queryKey: ["circles-pilot", userId, "my-papers", page],
     queryFn: () => PaperDiscovery.personal(token, page),
@@ -86,6 +88,8 @@ function Discovery({
       className="flex-1 bg-background p-4"
       contentContainerClassName="gap-3 pb-12"
     >
+      <View className="flex-row gap-2"><Button variant="outline" onPress={()=>setSource("personal")}><Text>My papers</Text></Button>{(caps.data as any)?.capabilities?.catalogue===true&&<Button variant="outline" onPress={()=>setSource("library")}><Text>Library</Text></Button>}</View>
+      {source==="library"&&(caps.data as any)?.capabilities?.catalogue===true?<NativeLibrary token={token} userId={userId}/>:<>
       <Text className="text-xl font-semibold">My papers</Text>
       <Button onPress={() => router.push("/(tabs)/exam-materials")}>
         <Text>Personal upload and existing Exam Materials</Text>
@@ -152,6 +156,7 @@ function Discovery({
           initial={selection}
         />
       )}
+      </>}
     </ScrollView>
   );
 }

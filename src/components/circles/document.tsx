@@ -10,11 +10,13 @@ export function Document({
   file,
   token,
   close,
+  source = "circle",
 }: {
   circle: string;
   file: CircleResource;
   token: string;
   close: () => void;
+  source?: "circle"|"catalogue";
 }) {
   const [path, setPath] = useState<string>(),
     [error, setError] = useState(false),
@@ -30,6 +32,7 @@ export function Document({
       file.id,
       file.version,
       setProgress,
+      source,
     );
     void download.ready
       .then((value) => {
@@ -42,7 +45,7 @@ export function Document({
       active = false;
       void download.close();
     };
-  }, [token, circle, file.id, file.version, retry]);
+  }, [token, circle, file.id, file.version, retry, source]);
   return (
     <Modal visible onRequestClose={close}>
       <View className="flex-1 bg-background p-4 gap-3">

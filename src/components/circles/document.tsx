@@ -1,4 +1,4 @@
-import {NativePracticeEntry} from "./practice";
+import { NativePracticeEntry } from "./practice";
 import { useEffect, useState } from "react";
 import { Modal, View } from "react-native";
 import Pdf from "react-native-pdf";
@@ -17,7 +17,7 @@ export function Document({
   file: CircleResource;
   token: string;
   close: () => void;
-  source?: "circle"|"catalogue";
+  source?: "circle" | "catalogue";
 }) {
   const [path, setPath] = useState<string>(),
     [error, setError] = useState(false),
@@ -73,7 +73,13 @@ export function Document({
         ) : (
           <Text>Loading original… {Math.round(progress * 100)}%</Text>
         )}
-        <NativePracticeEntry input={{source,id:file.id,circleId:source==="circle"?Number(circle):undefined}}/>
+        <NativePracticeEntry
+          input={{
+            source,
+            id: file.id,
+            circleId: source === "circle" ? Number(circle) : undefined,
+          }}
+        />
         <Button onPress={close}>
           <Text>Close document</Text>
         </Button>

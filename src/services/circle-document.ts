@@ -7,7 +7,7 @@ export function openCircleDocument(
   id: string,
   version: number,
   progress: (fraction: number) => void,
-  source: "circle"|"catalogue" = "circle",
+  source: "circle" | "catalogue" = "circle",
 ) {
   const path = `${BlobUtil.fs.dirs.CacheDir}/circle-private-${Date.now()}-${Math.random().toString(36).slice(2)}.pdf`;
   let closed = false;
@@ -17,7 +17,9 @@ export function openCircleDocument(
   const task = BlobUtil.config({ path, trusty: false }).fetch(
     "GET",
     endpoint(
-      source === "catalogue" ? `/pilot/catalogue/${id}/content?version=${version}` : `/pilot/circles/${circle}/resources/${id}/content?version=${version}`,
+      source === "catalogue"
+        ? `/pilot/catalogue/${id}/content?version=${version}`
+        : `/pilot/circles/${circle}/resources/${id}/content?version=${version}`,
     ),
     { Authorization: `Bearer ${token}`, "Cache-Control": "no-store" },
   );

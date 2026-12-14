@@ -13,8 +13,8 @@ export default function JoinCircle() {
   const [error, setError] = useState(""),
     [busy, setBusy] = useState(false);
   useEffect(() => {
-    if (id && !token) void pendingCircle(id);
-  }, [id, token]);
+    if (id && (!token || !user?.isEmailVerified)) void pendingCircle(id);
+  }, [id, token, user?.isEmailVerified]);
   const cancel = async () => {
     await pendingCircle(null);
     router.replace("/(tabs)/circles");

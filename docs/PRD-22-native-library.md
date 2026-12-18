@@ -1,0 +1,5 @@
+# PRD 22 — native catalogue access
+
+PYQs now offers My papers and a capability-gated Library, without a new tab or billing change. Native library filters match the learner API; course changes reset dependent filters. Hosted papers reuse temporary protected PDF transfer, reviewed questions and source-aware evidence; link-only items clearly disclose a separate external website and never show a file reader. Foreground/account/source changes retain existing permission refresh and cache/file disposal. Existing personal Exam Materials routes remain.
+
+Validation: native typecheck and all twelve offline tests passed, including course/syllabus scope and current-account credentials. Existing original cleanup, revoked access fallback and personal/Circle discovery tests still pass. No new dependencies or schema. Android/iOS device journeys and signed binaries remain unverified; final export checks are recorded in the handoff. Private storage rollout remains blocked. Recovery: disable catalogue; personal papers and existing native screens remain available.
